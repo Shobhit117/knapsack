@@ -1,6 +1,6 @@
 using ArgParse
 
-module KnapsackDFSImproved
+module KnapsackDFS
 
 using JuMP, HiGHS, DataStructures
 export read_prob, solve_knapsack_highs, solve_knapsack_lp, solve_knapsack_bnb
@@ -305,8 +305,8 @@ if abspath(PROGRAM_FILE) == @__FILE__
 
     parsed_args = parse_args(s)
     file_name = parsed_args["file_name"]
-    (N, C, u, w, p) = KnapsackDFSImproved.read_prob(file_name)
-    @time (obj, x, stats) = KnapsackDFSImproved.solve_knapsack_bnb(
+    (N, C, u, w, p) = KnapsackDFS.read_prob(file_name)
+    @time (obj, x, stats) = KnapsackDFS.solve_knapsack_bnb(
         C, u, w, p;
         time_limit = parsed_args["time_limit"],
         max_nodes = parsed_args["max_nodes"],
