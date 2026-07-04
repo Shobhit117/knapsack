@@ -10,22 +10,23 @@ The repository contains:
 
 ## Problem formulation
 
-For item types \(i = 1, \ldots, n\), the solver handles
+For item types $i = 1, \ldots, n$, the solver handles
 
-```text
-maximize    sum(p[i] * x[i])
-subject to  sum(w[i] * x[i]) <= C
-            0 <= x[i] <= u[i]
-            x[i] is an integer
-```
+$$
+\begin{aligned} \text{Maximize} &\quad \sum_{i=1}^{n} p_i \cdot x_i \\
+\text{subject to} &\quad \sum_{i=1}^{n} w_i \cdot x_i \leq C \\
+&\quad 0 \leq x_i \leq u_i \\
+x_i \in \mathbb{Z}
+\end{aligned}
+$$
 
 where:
 
-- `C` is the knapsack capacity.
-- `u[i]` is the maximum quantity of item `i`.
-- `w[i]` is the weight of item `i`.
-- `p[i]` is the profit of item `i`.
-- `x[i]` is the selected quantity of item `i`.
+- $C$ is the knapsack capacity.
+- $u_i$ is the maximum quantity of item $i$.
+- $w_i$ is the weight of item $i$.
+- $p_i$ is the profit of item $i$.
+- $x_i$ is the selected quantity of item $i$.
 
 ## Requirements
 
